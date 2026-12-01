@@ -365,6 +365,7 @@
     document.getElementById('progBar').style.width = Math.round(i / SVY_TOTAL * 100) + '%';
   }
   function ask(id){
+    document.querySelector('.header').hidden = false;
     PATH.push(id); qStart = performance.now(); setProgress(); CUR_STEP = id;
     onBack = function(){ PATH.pop(); var prev = PATH.pop(); if(prev) ask(prev); else svyStartScreen(); };
     var q = SQ[id], qText = q.textFor ? q.textFor() : q.text, nodes = [el('h2', 'q-head', esc(qText))];
@@ -451,6 +452,7 @@
   }
   function svyStartScreen(){
     CUR_STEP = 'start'; onBack = null; PATH = [];
+    document.querySelector('.header').hidden = true;
     document.getElementById('progress').hidden = true;
     document.getElementById('hdrTitle').textContent = 'Опрос';
     var hero = [img('img/fuel_pump_3d.png', 'hero__visual'), el('h1', null, 'Поделитесь опытом заправки автомобиля'),
