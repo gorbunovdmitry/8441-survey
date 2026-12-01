@@ -354,6 +354,12 @@
     }
   }
   function lastIdx(){ return SVY_ORDER.length; }
+  // Итоговый ответ на вопрос — уходит по нажатию «Дальше» и обновляет строку человека в листе «Ответы»
+  function commit(id, code, text, extra){
+    var row = { role:'commit', q_id:id, answer:code, text:text };
+    if(extra) for(var k in extra) row[k] = extra[k];
+    logRow(row);
+  }
   function answer(id, code, label, extra){
     var row = { role:'answer', q_id:id, answer:code, text:label, time_ms: Math.round(performance.now() - qStart), n: PATH.length };
     if(extra) for(var k in extra) row[k] = extra[k];
@@ -377,7 +383,7 @@
       var f = el('div','field'), ta = el('textarea'); ta.id = 'qfree'; ta.maxLength = 500; ta.placeholder = q.placeholderFor ? typo(q.placeholderFor()) : '';
       f.appendChild(ta); nodes.push(f);
       next.textContent = 'Отправить';
-      submit = function(){ var t = clean(ta.value); if(t){ A[id] = t; answer(id, 'text', t, { detail: qText }); once(ev(id.toLowerCase())); } else logRow({ role:'skip', q_id:id, reason:'empty_optional' }); advance(id); };
+      submit = function(){ var t = clean(ta.value); if(t){ A[id] = t; answer(id, 'text', t, { detail: qText }); once(ev(id.toLowerCase())); } else logRow({ role:'skip', q_id:id, reason:'empty_optional' }); commit(id, t ? 'text' : '', t, { detail: qText }); advance(id); };
       render(nodes, [next]); return;
     }
 
@@ -394,8 +400,8 @@
         grid.appendChild(c); })(v); }
       nodes.push(grid);
       next.disabled = true;
-      submit = function(){ once(ev(id.toLowerCase())); advance(id); };
-      var never = button('Не заправлялся через сервис', 'ghost', function(){ A[id] = 'never'; answer(id, 'never', 'Не заправлялся через сервис'); once(ev(id.toLowerCase())); advance(id); });
+      submit = function(){ commit(id, A[id], A[id]); once(ev(id.toLowerCase())); advance(id); };
+      var never = button('Не заправлялся через сервис', 'ghost', function(){ A[id] = 'never'; answer(id, 'never', 'Не заправлялся через сервис'); commit(id, 'never', 'Не заправлялся через сервис'); once(ev(id.toLowerCase())); advance(id); });
       render(nodes, [next, never]); return;
     }
 
@@ -416,11 +422,12 @@
       render(nodes, [next]); return;
     }
 
-    var opts = q.shuffle ? order(q.opts) : q.opts, otherField = null, changed = 0;
+    var opts = q.shuffle ? order(q.opts) : q.opts, otherField = null, changed = 0, selText = '';
     logRow({ role:'question', q_id:id, text:q.text, options_order: opts.map(function(o){ return o.v; }).join(',') });
     var list = optionList(opts, !!q.multi, function(sel){
       A[id] = sel.map(function(o){ return o.v; }).join(',');
-      answer(id, A[id], sel.map(function(o){ return o.label; }).join(' | '), { changed: changed++ ? 1 : 0 });
+      selText = sel.map(function(o){ return o.label; }).join(' | ');
+      answer(id, A[id], selText, { changed: changed++ ? 1 : 0 });
       next.disabled = sel.length === 0;
       if(q.other){
         var isOther = sel[0] && sel[0].v === 'other';
@@ -432,7 +439,9 @@
     });
     nodes.push(list); next.disabled = true;
     submit = function(){
-      if(otherField){ var t = clean(otherField.querySelector('input').value); if(t) answer(id, 'other', t, { detail:1 }); }
+      var otherT = otherField ? clean(otherField.querySelector('input').value) : '';
+      if(otherT) answer(id, 'other', otherT, { detail:1 });
+      commit(id, A[id], selText, { other: otherT });
       once(ev(id.toLowerCase()));
       advance(id);
     };
