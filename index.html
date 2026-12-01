@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex, nofollow">
+<title>Заправки</title>
+
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VNG605KE2R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VNG605KE2R');
+</script>
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();
+   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+   ym(96171108, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:false});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/96171108" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+<link rel="preload" href="fonts/StyreneAWeb-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/StyreneAWeb-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Стиль — как в прошлых фейк-дорах 7619/7257/7193, шрифт Styrene A: белый фон, чёрный текст, 3D-иконки,
+     красные точки в списках, чёрная кнопка со скруглением 12, заглушка с моаи */
+  @font-face{ font-family:'Styrene A'; src:url('fonts/StyreneAWeb-Regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face{ font-family:'Styrene A'; src:url('fonts/StyreneAWeb-Medium.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+  :root{
+    --bg:#ffffff; --text:#000000; --muted:#757575; --border:#ececec; --soft:#f3f4f5; --red:#ef3124;
+    --font:'Styrene A', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0; height:100%;}
+  body{font-family:var(--font); color:var(--text); background:var(--bg); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; overscroll-behavior:none;}
+  .app{position:relative; display:flex; flex-direction:column; width:100%; max-width:420px; margin:0 auto; height:100dvh; background:var(--bg); overflow:hidden;}
+
+  .header{position:relative; flex:0 0 auto; display:flex; align-items:center; justify-content:center; padding-top:calc(env(safe-area-inset-top) + 4px); min-height:48px;}
+  .header .back{position:absolute; left:4px; bottom:2px; width:44px;height:44px; display:flex;align-items:center;justify-content:center; border:0;background:transparent;cursor:pointer; color:var(--text);}
+  .header .title{ font-size:17px; font-weight:500; }
+  .progress{ position:absolute; left:16px; right:16px; bottom:0; height:3px; border-radius:3px; background:var(--soft); overflow:hidden; }
+  .progress i{ display:block; height:100%; width:0; background:var(--red); border-radius:3px; transition:width .25s ease; }
+
+  .screen{ flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; min-height:0; padding:8px 16px 24px; display:flex; flex-direction:column; gap:0; animation:pop .18s ease-out; }
+  @keyframes pop{ from{opacity:0;} to{opacity:1;} }
+  .footer{ flex:0 0 auto; padding:12px 16px calc(env(safe-area-inset-bottom) + 16px); display:flex; flex-direction:column; gap:10px; background:var(--bg); }
+
+  /* лендинг */
+  .hero__visual{ display:block; width:min(200px, 56vw); height:auto; margin:8px auto 28px; }
+  .tag{ align-self:flex-start; font-size:13px; font-weight:500; line-height:1; color:var(--red); border:1.5px solid var(--red); border-radius:20px; padding:6px 12px; margin:0 0 12px; }
+  h1{ margin:0 0 12px; font-size:26px; font-weight:600; line-height:1.2; letter-spacing:-0.02em; }
+  h2{ margin:0 0 12px; font-size:22px; font-weight:600; line-height:1.25; letter-spacing:-0.01em; }
+  .lead{ margin:0; font-size:16px; line-height:1.35; color:var(--text); }
+  .lead.muted{ color:var(--muted); margin-top:-4px; margin-bottom:16px; }
+  .section-title{ margin:32px 0 16px; font-size:20px; font-weight:600; line-height:1.2; }
+  .benefits{ margin-top:28px; display:flex; flex-direction:column; gap:20px; }
+  .benefits__row{ display:flex; align-items:center; gap:12px; }
+  .benefits__row img{ width:44px; height:44px; flex:0 0 44px; object-fit:contain; }
+  .benefits__row p{ margin:0; font-size:16px; line-height:1.35; }
+  .how{ display:flex; flex-direction:column; gap:20px; margin:0; padding:0; list-style:none; }
+  .how li{ display:flex; align-items:flex-start; gap:12px; }
+  .how img{ width:40px; height:40px; flex:0 0 40px; }
+  .how b{ display:block; font-size:16px; font-weight:600; line-height:1.3; margin:2px 0 6px; }
+  .how span{ display:block; font-size:16px; line-height:1.35; color:var(--muted); }
+  .conditions{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:12px; }
+  .conditions li{ position:relative; padding-left:16px; font-size:16px; line-height:1.35; }
+  .conditions li::before{ content:''; position:absolute; left:0; top:0.55em; width:6px; height:6px; border-radius:50%; background:var(--red); transform:translateY(-50%); }
+  .conditions li span{ color:var(--muted); }
+
+  /* опрос */
+  .q-head{ margin:16px 0 20px; }
+  .opts{ display:flex; flex-direction:column; gap:8px; }
+  .opt{ display:flex; gap:12px; align-items:center; width:100%; text-align:left; font-family:var(--font); font-size:16px; line-height:1.35; color:var(--text);
+        background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:14px 16px; cursor:pointer; }
+  .opt .m{ flex:0 0 22px; width:22px; height:22px; border-radius:50%; border:1.5px solid #c8c8c8; display:flex; align-items:center; justify-content:center; }
+  .opt.multi .m{ border-radius:6px; }
+  .opt[aria-pressed="true"]{ border-color:var(--text); }
+  .opt[aria-pressed="true"] .m{ border-color:var(--text); background:var(--text); }
+  .opt[aria-pressed="true"] .m::after{ content:""; width:6px; height:10px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg) translate(-1px,-1px); }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{ border:1px solid var(--border); background:var(--bg); color:var(--text); font-family:var(--font); font-size:15px; line-height:1.2; padding:10px 16px; border-radius:12px; cursor:pointer; }
+  .chip[aria-pressed="true"]{ border-color:var(--text); background:var(--text); color:#fff; }
+  .mx{ display:flex; flex-direction:column; gap:22px; }
+  .mx .r{ display:flex; flex-direction:column; gap:10px; }
+  .mx .r > span{ font-size:16px; line-height:1.35; font-weight:500; }
+  .field{ display:flex; align-items:center; border:0; background:var(--soft); border-radius:12px; padding:0 16px; min-height:50px; margin-top:8px; }
+  .field input, .field textarea{ width:100%; border:0; outline:0; background:transparent; font-family:var(--font); font-size:16px; color:var(--text); padding:14px 0; resize:none; }
+  .field textarea{ min-height:120px; line-height:1.4; }
+  .field input::placeholder, .field textarea::placeholder{ color:#a0a0a0; opacity:1; }
+  .field:focus-within{ box-shadow:inset 0 0 0 1.5px var(--text); }
+
+  .btn{ display:block; width:100%; padding:16px 24px; border:0; border-radius:12px; background:#000; color:#fff; font-family:var(--font); font-size:17px; font-weight:600; line-height:1.2; cursor:pointer; transition:background .2s; }
+  .btn:active{ background:#333; }
+  .btn:disabled{ background:var(--soft); color:#a0a0a0; cursor:default; }
+  .scale{ display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; }
+  .sc{ height:52px; border:0; border-radius:12px; background:var(--soft); color:var(--text); font-family:var(--font); font-size:18px; font-weight:500; cursor:pointer; }
+  .sc[aria-pressed="true"]{ background:var(--text); border-color:var(--text); color:#fff; }
+  .scale-l{ display:flex; justify-content:space-between; margin-top:10px; font-size:14px; color:var(--muted); }
+  .btn.ghost{ background:transparent; color:var(--text); font-weight:500; padding:10px 24px; }
+  .btn.ghost:active{ background:var(--soft); }
+  .note{ font-size:14px; line-height:1.35; color:var(--muted); text-align:center; margin:0; }
+
+  /* заглушка — как в 7619 */
+  .stub{ position:absolute; inset:0; background:var(--bg); display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px 20px calc(env(safe-area-inset-bottom) + 20px); }
+  body.show-stub .app > .header, body.show-stub .app > .screen, body.show-stub .app > .footer{ display:none; }
+  body.show-stub .stub{ display:flex; }
+  .stub img{ width:160px; max-width:50vw; height:auto; margin-bottom:32px; }
+  .stub h1{ font-size:28px; font-weight:600; margin:0 0 18px; }
+  .stub p{ font-size:18px; color:#222; max-width:90vw; margin:0 auto; line-height:1.4; }
+  :focus-visible{ outline:2px solid var(--text); outline-offset:2px; }
+  @media (max-width:360px){ h1{ font-size:24px; } }
+</style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <button class="back" id="backBtn" aria-label="Назад">
+        <svg width="12" height="20" viewBox="0 0 12 20" fill="none"><path d="M10 2 L2 10 L10 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="title" id="hdrTitle">Заправки</div>
+      <div class="progress" id="progress" hidden><i id="progBar"></i></div>
+    </header>
+    <main class="screen" id="screen"></main>
+    <div class="footer" id="footer"></div>
+    <section class="stub" id="stub" aria-hidden="true">
+      <img id="stubImg" src="img/thanks.png" alt="" width="220" height="220">
+      <h1 id="stubTitle"></h1><p id="stubText"></p>
+    </section>
+  </div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ====== КОНФИГ (строки с BUILD: заменяет build.py) ======
+  var CONFIG = {"exp": "8441", "num": 0, "mode": "svy"}; // BUILD:CONFIG
+  var WEBHOOK_URL = "PASTE_APPS_SCRIPT_EXEC_URL"; // BUILD:WEBHOOK
+
+  var EXP = CONFIG.exp, VAR = CONFIG.num, MODE = CONFIG.mode;  // 'fd' — фейк-дор, 'svy' — опрос
+  var TAG = MODE === 'svy' ? 'svy' : ('var' + VAR);
+  var Q = new URLSearchParams(location.search);
+  var CTX = { cohort: Q.get('cohort') || '', rid: Q.get('rid') || '', fd: Q.get('fd') || '', ext: Q.get('ext') === '1' };
+
+  var ICON_TICK = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7.5 L6 10.5 L11 4" stroke="#ef3124" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // ====== блокировка повтора, финальный экран ======
+  function trapBack(){ try{ history.pushState(null, '', location.href); window.addEventListener('popstate', function(){ history.pushState(null, '', location.href); }); }catch(e){} }
+  var LOCK_KEY = 'alfa' + EXP + '_done_' + TAG;
+  var TEST_MODE = /[?&]test=1(&|$)/.test(location.search);
+  function isLocked(){ if(TEST_MODE) return false; try{ return localStorage.getItem(LOCK_KEY) === '1'; }catch(e){ return false; } }
+  function setLock(kind){ if(TEST_MODE) return; try{ localStorage.setItem(LOCK_KEY, '1'); localStorage.setItem(LOCK_KEY + '_kind', kind); }catch(e){} }
+  function showStubScreen(kind){
+    var ok = kind === 'thanks';
+    document.getElementById('stubImg').src = 'img/thanks.png';
+    document.getElementById('stubTitle').textContent = typo(ok ? 'Спасибо!' : 'Сервис ещё в работе');
+    document.getElementById('stubText').textContent = typo(ok
+      ? 'Ответы сохранены. Они помогут сделать оплату топлива в приложении удобнее'
+      : 'Мы выбираем лучшие условия, чтобы вам точно понравилось. С нетерпением ждём, когда всё заработает, чтобы показать вам.');
+    document.body.classList.add('show-stub'); document.getElementById('stub').setAttribute('aria-hidden','false');
+    trapBack(); window.scrollTo(0,0);
+  }
+  var stubShown = false;
+  function goToStub(kind){ if(!stubShown){ stubShown = true; setLock(kind); once(ev('end_page_view')); } showStubScreen(kind); }
+
+  // ====== аналитика: GA4 — только имя события; параметры — в Метрику и таблицу ======
+  var YM_ID = 96171108;
+  var BOT = (function(){ try{ if(navigator.webdriver) return true; var ua = navigator.userAgent || ''; return /headless|phantom|puppeteer|playwright|bot|crawler|spider|curl|wget|python|node-fetch/i.test(ua); }catch(e){ return false; } })();
+  var CID = (function(){ try{ var k = 'alfa' + EXP + '_cid', v = localStorage.getItem(k); if(!v){ v = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(k, v); } return v; }catch(e){ return 'anon'; } })();
+  var SID = 's' + Math.random().toString(36).slice(2,8) + Date.now().toString(36);
+  function track(name, extra){
+    if(BOT) return;
+    try{ if(typeof window.gtag === 'function') window.gtag('event', name); }catch(e){}
+    var p = { cid: CID, sid: SID, variant: TAG }; if(extra) for(var k in extra) p[k] = extra[k];
+    try{ if(typeof window.ym === 'function') window.ym(YM_ID, 'reachGoal', name, p); }catch(e){}
+  }
+  function initAnalyticsIdentity(){ try{ if(typeof window.ym === 'function'){ window.ym(YM_ID, 'userParams', { alfa_cid: CID }); window.ym(YM_ID, 'params', { alfa_sid: SID, alfa_variant: TAG, alfa_cohort: CTX.cohort }); } }catch(e){} }
+  var FIRED_KEY = 'alfa' + EXP + '_fired_' + TAG;
+  var fired = (function(){ if(TEST_MODE) return {}; try{ return JSON.parse(localStorage.getItem(FIRED_KEY) || '{}'); }catch(e){ return {}; } })();
+  function once(name, extra){ if(fired[name]) return; fired[name] = 1; if(!TEST_MODE){ try{ localStorage.setItem(FIRED_KEY, JSON.stringify(fired)); }catch(e){} } track(name, extra); }
+  function ev(base){ return EXP + '_' + base + '_' + TAG; }
+
+  // ====== запись в Google-таблицу: строка на каждое действие, сразу ======
+  function clean(s){ return String(s||'').replace(/[\r\n\t]+/g,' ').replace(/\S+@\S+/g,'[email]').replace(/(\+?\d[\d\s\-()]{8,}\d)/g,'[num]').trim().slice(0,500); }
+  function logRow(data){
+    if(BOT) return;
+    var body = { exp: EXP, kind: MODE, variant: TAG, cid: CID, sid: SID, cohort: CTX.cohort, rid: CTX.rid, fd: CTX.fd, test: TEST_MODE ? 1 : 0 };
+    for(var k in data) body[k] = data[k];
+    try{
+      if(!WEBHOOK_URL || WEBHOOK_URL.indexOf('PASTE_') === 0){ console.log('[' + EXP + ']', JSON.stringify(body)); return; }
+      fetch(WEBHOOK_URL, { method:'POST', mode:'no-cors', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(body), keepalive: true }).catch(function(){});
+    }catch(e){}
+  }
+
+  // ====== помощники разметки ======
+  var screen = document.getElementById('screen'), footer = document.getElementById('footer');
+  function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
+  // Типографика: неразрывный пробел после предлогов, союзов и частиц и перед последним словом предложения
+  var NB = ' ';
+  var SHORT = /(^|[\s(«"])(в|во|на|с|со|к|ко|у|о|об|обо|и|а|но|не|ни|по|за|до|от|из|изо|без|для|при|про|под|над|что|как|чем|или|ли|же|бы|уже|ещё|раз|я|мы|вы|он|она|они|их|его|её|это|так|все|всё|при)\s+/gi;
+  function typo(t){
+    t = String(t);
+    t = t.replace(SHORT, function(m, pre, w){ return pre + w + NB; }).replace(SHORT, function(m, pre, w){ return pre + w + NB; });
+    t = t.replace(/\s+(—|–)/g, NB + '$1');
+    t = t.replace(/\s+(\S+[.!?…]?)(?=([.!?…]\s|$))/g, NB + '$1');
+    return t;
+  }
+  function esc(s){ return typo(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function button(text, cls, fn){ var b = el('button', 'btn' + (cls ? ' ' + cls : '')); b.type = 'button'; b.textContent = typo(text); b.addEventListener('click', fn); return b; }
+  function render(nodes, foot){
+    screen.innerHTML = ''; footer.innerHTML = ''; screen.scrollTop = 0;
+    screen.style.animation = 'none'; void screen.offsetWidth; screen.style.animation = '';
+    nodes.forEach(function(n){ screen.appendChild(n); });
+    (foot || []).forEach(function(n){ footer.appendChild(n); });
+    footer.hidden = !(foot && foot.length);
+  }
+  // список вариантов: single — одна, multi — несколько, exclusive снимает остальные
+  function optionList(opts, multi, onChange){
+    var box = el('div','opts'), sel = [];
+    opts.forEach(function(o){
+      var b = el('button','opt' + (multi ? ' multi' : '')); b.type = 'button'; b.setAttribute('aria-pressed','false');
+      b.innerHTML = '<span class="m"></span><span>' + esc(o.label) + '</span>';
+      b.addEventListener('click', function(){
+        if(!multi || o.exclusive){ sel = [o]; [].forEach.call(box.children, function(x){ x.setAttribute('aria-pressed','false'); }); b.setAttribute('aria-pressed','true'); }
+        else {
+          sel = sel.filter(function(z){ return !z.exclusive; });
+          [].forEach.call(box.children, function(x, i){ if(opts[i].exclusive) x.setAttribute('aria-pressed','false'); });
+          var i = sel.indexOf(o); if(i >= 0){ sel.splice(i,1); b.setAttribute('aria-pressed','false'); } else { sel.push(o); b.setAttribute('aria-pressed','true'); }
+        }
+        onChange(sel.slice(), o);
+      });
+      box.appendChild(b);
+    });
+    return box;
+  }
+  function chipList(opts, onPick){
+    var box = el('div','chips');
+    opts.forEach(function(o){ var c = el('button','chip'); c.type = 'button'; c.textContent = typo(o.label); c.setAttribute('aria-pressed','false');
+      c.addEventListener('click', function(){ [].forEach.call(box.children, function(x){ x.setAttribute('aria-pressed','false'); }); c.setAttribute('aria-pressed','true'); onPick(o); });
+      box.appendChild(c); });
+    return box;
+  }
+  function shuffle(a){ var r = a.slice(); for(var i = r.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = r[i]; r[i] = r[j]; r[j] = t; } return r; }
+  function order(opts){ return shuffle(opts.filter(function(o){ return !o.fixed; })).concat(opts.filter(function(o){ return o.fixed; })); }
+  // Назад: шаг назад внутри флоу; с первого экрана — назад в истории браузера
+  var onBack = null;
+  document.getElementById('backBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    if(stubShown) return;
+    logRow({ role:'back', step: CUR_STEP, q_id: CUR_STEP });
+    once(ev('back_click'));
+    if(onBack) onBack(); else { try{ history.back(); }catch(err){} }
+  });
+  var CUR_STEP = 'landing';
+
+  // =====================================================================
+  // ФЕЙК-ДОР, одинаковый во всех вариантах: оффер опции → подтверждение
+  // подключения → «Сервис ещё в работе». Меняются только тексты из CONFIG
+  // =====================================================================
+  function img(src, cls){ var i = el('img', cls); i.src = src; i.alt = ''; i.decoding = 'async'; return i; }
+  // Оффер опции → «Подключить» → «Сервис ещё в работе». Вёрстка как у 7619: 3D-картинка, заголовок, текст, преимущества, «Как это работает»
+  function fdLanding(){
+    CUR_STEP = 'landing'; onBack = null;
+    var nodes = [img('img/fuel_pump_3d.png', 'hero__visual'), el('div','tag','Новая опция в Заправках'), el('h1', null, esc(CONFIG.title)), el('p','lead', esc(CONFIG.text))];
+    var ben = el('div','benefits');
+    CONFIG.bullets.forEach(function(b){ var r = el('div','benefits__row'); r.appendChild(img('img/' + b[0] + '_3d.png')); r.appendChild(el('p', null, esc(b[1]))); ben.appendChild(r); });
+    nodes.push(ben);
+    nodes.push(el('h2','section-title','Как это работает'));
+    var how = el('ol','how');
+    [['Подключаете опцию','Бесплатно, займёт пару секунд'],['Заправляетесь как обычно','Через Заправки в приложении банка'],['Опция работает сама','Ничего дополнительно делать не нужно']].forEach(function(st, i){
+      var li = el('li'); li.appendChild(img('img/image' + (i + 1) + '.png')); var t = el('div'); t.appendChild(el('b', null, esc(st[0]))); t.appendChild(el('span', null, esc(st[1]))); li.appendChild(t); how.appendChild(li);
+    });
+    nodes.push(how);
+    render(nodes, [button('Подключить', '', function(){
+      once(ev('connect_click'));
+      logRow({ step:'connect', text: CONFIG.option.name });
+      goToStub('stub');
+    })]);
+  }
+
+  // =====================================================================
+  // ОПРОС: вопрос на экране, ответ пишется сразу при выборе
+  // =====================================================================
+  var SQ = {
+    Q1:{ text:'Сколько раз за последний месяц вы заправлялись сами?', opts:[
+      {v:'none_nodrive',label:'Ни разу, не езжу'},{v:'none_other',label:'Ни разу, заправляет кто-то другой'},
+      {v:'1',label:'1 раз'},{v:'2_3',label:'2–3 раза'},{v:'4p',label:'4 и больше'}]},
+    Q2:{ text:'Где вы заправляетесь чаще всего?', hint:'Сеть АЗС', other:true, otherText:'Какая сеть?', opts:[
+      {v:'lukoil',label:'Лукойл'},{v:'gpn',label:'Газпромнефть'},{v:'rosneft',label:'Роснефть'},{v:'tatneft',label:'Татнефть'},
+      {v:'bashneft',label:'Башнефть'},{v:'neftmag',label:'Нефтьмагистраль'},
+      {v:'any',label:'Нет любимой, где удобнее'},{v:'other',label:'Другая сеть',fixed:true}]},
+    Q3:{ text:'Как вы чаще всего платите за топливо?', opts:[
+      {v:'cashier',label:'На кассе картой или телефоном'},{v:'bank_app',label:'В приложении банка, в сервисе «Заправки»'},
+      {v:'station_app',label:'В приложении АЗС или по её карте'},{v:'navigator',label:'В навигаторе'},
+      {v:'other_bank',label:'В приложении другого банка'},
+      {v:'fuel_card',label:'Топливной картой'},{v:'cash',label:'Наличными'}]},
+    Q4:{ text:'Почему выбираете именно такой способ оплаты?', hint:'Главная причина', shuffle:true, other:true, opts:[
+      {v:'habit',label:'Привычка, всегда так плачу'},
+      {v:'fast',label:'Так быстрее'},
+      {v:'bonus',label:'Больше бонусов или кэшбэка'},
+      {v:'cheaper',label:'Дешевле за литр'},
+      {v:'reliable',label:'Так надёжнее'},
+      {v:'inside',label:'Всё равно иду на кассу за покупками'},
+      {v:'other',label:'Другое',fixed:true}]},
+    Q5:{ text:'Почему не платите через сервис «Заправки»?', hint:'Главная причина', shuffle:true, other:true, opts:[
+      {v:'h_limit',label:'Не хватает лимита на заправку'},
+      {v:'h_station',label:'Моей АЗС нет в сервисе'},
+      {v:'h_price',label:'В сервисе дороже, чем на заправке'},
+      {v:'h_cashback',label:'Кэшбэк в сервисе стал меньше'},
+      {v:'h_rival',label:'В приложении АЗС или по её карте выгоднее'},
+      {v:'h_fail',label:'Раньше были проблемы с оплатой или возвратом'},
+      {v:'h_habit',label:'Не вспоминаю про него на заправке'},
+      {v:'unaware',label:'Не знал, что так можно'},
+      {v:'other',label:'Другое',fixed:true}]},
+    Q6:{ text:'Сталкивались ли вы с такими проблемами в сервисе?', hint:'Можно несколько', multi:true, shuffle:true, opts:[
+      {v:'h_limit',label:'Не хватило лимита на заправку'},
+      {v:'h_station',label:'Не нашёл свою АЗС'},
+      {v:'h_price',label:'Литр был дороже, чем на заправке'},
+      {v:'h_cashback',label:'Кэшбэк за заправку стал меньше'},
+      {v:'h_rival',label:'Не начислялись баллы моей\u00a0сети\u00a0АЗС'},
+      {v:'h_fail',label:'Колонка не включилась или деньги долго возвращались'},
+      {v:'none',label:'Не сталкивался',fixed:true,exclusive:true}]},
+    Q7:{ text:'Оцените последнюю заправку через сервис «Заправки»', hint:'1 — совсем плохо, 10 — отлично', scale:true },
+    Q8:{ free:true,
+         textFor: function(){ var n = +A.Q7; return n >= 8 ? 'Что понравилось больше всего?' : n >= 6 ? 'Чего не хватило, чтобы поставить 10?' : 'Что вам не понравилось?'; },
+         placeholderFor: function(){ var n = +A.Q7; return n >= 8 ? 'Например: оплатил, не выходя из машины' : n >= 6 ? 'Например: долго искал свою АЗС' : 'Например: колонка не включилась, деньги вернулись через день'; } }
+  };
+  var SVY_ORDER = ['Q1','Q2','Q3','Q4','Q5','Q6','Q7','Q8'];
+  var SVY_TOTAL = 8;
+  var A = {}, PATH = [], qStart = 0, svyStart = 0;
+  function nextQ(cur){
+    switch(cur){
+      case 'Q1': return A.Q1.indexOf('none') === 0 ? 'SCREEN_OUT' : 'Q2';
+      case 'Q2': return 'Q3';
+      case 'Q3': return 'Q4';
+      case 'Q4': return A.Q3 === 'bank_app' ? 'Q6' : 'Q5';
+      case 'Q5': return 'Q6';
+      case 'Q6': return 'Q7';
+      case 'Q7': return A.Q7 === 'never' ? null : 'Q8';
+      case 'Q8': return null;
+    }
+  }
+  function lastIdx(){ return SVY_ORDER.length; }
+  function answer(id, code, label, extra){
+    var row = { role:'answer', q_id:id, answer:code, text:label, time_ms: Math.round(performance.now() - qStart), n: PATH.length };
+    if(extra) for(var k in extra) row[k] = extra[k];
+    logRow(row);
+  }
+  function setProgress(){
+    var i = Math.min(PATH.length, SVY_TOTAL);
+    document.getElementById('progress').hidden = false;
+    document.getElementById('progBar').style.width = Math.round(i / SVY_TOTAL * 100) + '%';
+  }
+  function ask(id){
+    PATH.push(id); qStart = performance.now(); setProgress(); CUR_STEP = id;
+    onBack = function(){ PATH.pop(); var prev = PATH.pop(); if(prev) ask(prev); else svyStartScreen(); };
+    var q = SQ[id], qText = q.textFor ? q.textFor() : q.text, nodes = [el('h2', 'q-head', esc(qText))];
+    if(q.hint) nodes.push(el('p','lead muted', esc(q.hint)));
+    var next = button('Дальше', '', function(){ submit(); }), submit;
+
+    if(q.free){
+      logRow({ role:'question', q_id:id, text:qText });
+      var f = el('div','field'), ta = el('textarea'); ta.id = 'qfree'; ta.maxLength = 500; ta.placeholder = q.placeholderFor ? typo(q.placeholderFor()) : '';
+      f.appendChild(ta); nodes.push(f);
+      next.textContent = 'Отправить';
+      submit = function(){ var t = clean(ta.value); if(t){ A[id] = t; answer(id, 'text', t, { detail: qText }); once(ev(id.toLowerCase())); } else logRow({ role:'skip', q_id:id, reason:'empty_optional' }); advance(id); };
+      render(nodes, [next]); return;
+    }
+
+    // шкала 1–10 и «Не заправлялся через сервис»
+    if(q.scale){
+      logRow({ role:'question', q_id:id, text:qText, options_order:'1-10' });
+      var grid = el('div','scale'), was = 0;
+      for(var v = 1; v <= 10; v++){ (function(v){
+        var c = el('button','sc'); c.type = 'button'; c.textContent = v; c.setAttribute('aria-pressed','false');
+        c.addEventListener('click', function(){
+          [].forEach.call(grid.children, function(x){ x.setAttribute('aria-pressed','false'); }); c.setAttribute('aria-pressed','true');
+          A[id] = String(v); answer(id, String(v), String(v), { changed: was++ ? 1 : 0 }); next.disabled = false;
+        });
+        grid.appendChild(c); })(v); }
+      nodes.push(grid);
+      next.disabled = true;
+      submit = function(){ once(ev(id.toLowerCase())); advance(id); };
+      var never = button('Не заправлялся через сервис', 'ghost', function(){ A[id] = 'never'; answer(id, 'never', 'Не заправлялся через сервис'); once(ev(id.toLowerCase())); advance(id); });
+      render(nodes, [next, never]); return;
+    }
+
+    if(q.matrix){
+      logRow({ role:'question', q_id:id, text:q.text, options_order: q.matrix.map(function(r){ return r.id; }).join(',') });
+      var mx = el('div','mx'), got = {};
+      q.matrix.forEach(function(r){
+        var row = el('div','r'); row.appendChild(el('span', null, esc(r.label)));
+        row.appendChild(chipList(r.opts.map(function(p){ return {v:p[0], label:p[1]}; }), function(o){
+          var was = got[r.id]; got[r.id] = o.v; A[r.id] = o.v;
+          answer(r.id, o.v, o.label, { changed: was ? 1 : 0 });
+          next.disabled = Object.keys(got).length < q.matrix.length;
+        }));
+        mx.appendChild(row);
+      });
+      nodes.push(mx); next.disabled = true;
+      submit = function(){ once(ev(id.toLowerCase())); advance(id); };
+      render(nodes, [next]); return;
+    }
+
+    var opts = q.shuffle ? order(q.opts) : q.opts, otherField = null, changed = 0;
+    logRow({ role:'question', q_id:id, text:q.text, options_order: opts.map(function(o){ return o.v; }).join(',') });
+    var list = optionList(opts, !!q.multi, function(sel){
+      A[id] = sel.map(function(o){ return o.v; }).join(',');
+      answer(id, A[id], sel.map(function(o){ return o.label; }).join(' | '), { changed: changed++ ? 1 : 0 });
+      next.disabled = sel.length === 0;
+      if(q.other){
+        var isOther = sel[0] && sel[0].v === 'other';
+        if(isOther && !otherField){
+          otherField = el('div','field'); var inp = el('input'); inp.type = 'text'; inp.id = id.toLowerCase() + 'other'; inp.maxLength = 200; inp.placeholder = q.otherText || 'Что именно?';
+          otherField.appendChild(inp); list.after(otherField); inp.focus();
+        } else if(!isOther && otherField){ otherField.remove(); otherField = null; }
+      }
+    });
+    nodes.push(list); next.disabled = true;
+    submit = function(){
+      if(otherField){ var t = clean(otherField.querySelector('input').value); if(t) answer(id, 'other', t, { detail:1 }); }
+      once(ev(id.toLowerCase()));
+      advance(id);
+    };
+    render(nodes, [next]);
+  }
+  function advance(cur){
+    var n = nextQ(cur);
+    if(n === 'SCREEN_OUT'){ for(var k = 1; k < lastIdx(); k++) logRow({ role:'skip', q_id: SVY_ORDER[k], reason:'screen_out' }); return finish('screen_out'); }
+    var i = SVY_ORDER.indexOf(cur), j = n ? SVY_ORDER.indexOf(n) : lastIdx();
+    for(var k2 = i + 1; k2 < j; k2++) logRow({ role:'skip', q_id: SVY_ORDER[k2], reason:'branch_' + cur });
+    if(n) ask(n); else finish('complete');
+  }
+  function finish(result){
+    logRow({ role:'complete', result: result, path: PATH.join('-'), time_ms: Math.round(performance.now() - svyStart) });
+    once(ev(result));
+    goToStub('thanks');
+  }
+  function svyStartScreen(){
+    CUR_STEP = 'start'; onBack = null; PATH = [];
+    document.getElementById('progress').hidden = true;
+    document.getElementById('hdrTitle').textContent = 'Опрос';
+    var hero = [img('img/fuel_pump_3d.png', 'hero__visual'), el('h1', null, 'Поделитесь опытом заправки автомобиля'),
+      el('p','lead', 'Мы проводим опрос, чтобы сделать сервис «Заправки» удобнее. Он займёт менее 1 минуты')];
+    render(hero, [button('Пройти опрос', '', function(){ svyStart = performance.now(); once(ev('start')); logRow({ role:'start' }); ask('Q1'); })]);
+  }
+  window.addEventListener('pagehide', function(){ if(MODE === 'svy' && PATH.length && !stubShown) logRow({ role:'abandon', q_id: PATH[PATH.length - 1] }); });
+
+  // ====== старт ======
+  if(isLocked()){ var kind = 'stub'; try{ kind = localStorage.getItem(LOCK_KEY + '_kind') || 'stub'; }catch(e){} showStubScreen(kind); return; }
+  initAnalyticsIdentity();
+  once(ev('page_view_landing'));
+  logRow({ role:'view', step:'landing' });
+  if(MODE === 'svy') svyStartScreen(); else fdLanding();
+})();
+</script>
+</body>
+</html>
