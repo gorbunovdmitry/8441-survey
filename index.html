@@ -97,6 +97,30 @@
   .mx .r > span{ font-size:16px; line-height:1.35; font-weight:500; }
   .field{ display:flex; align-items:center; border:0; background:var(--soft); border-radius:12px; padding:0 16px; min-height:50px; margin-top:8px; }
   .opts .field{ margin-top:0; }
+  /* Вопросы опроса: компактно, без внутренней прокрутки. Кнопка внизу экрана, а если не влезло — сразу после последнего ответа, ответы не перекрывает */
+  body.flow .app{ height:auto; min-height:100dvh; overflow:visible; }
+  body.flow .header{ position:sticky; top:0; z-index:2; background:var(--bg); }
+  body.flow .screen{ flex:1 0 auto; overflow:visible; padding-bottom:0; }
+  body.flow .q-head{ margin:12px 0 12px; font-size:20px; }
+  body.flow .lead.muted{ margin:-6px 0 10px; font-size:14px; }
+  body.flow .opts{ gap:6px; }
+  body.flow .opt{ font-size:15px; line-height:1.2; padding:10px 14px; gap:10px; min-height:42px; }
+  body.flow .opt .m{ flex-basis:20px; width:20px; height:20px; }
+  body.flow .opts .field{ min-height:42px; padding:0 14px; }
+  body.flow .opts .field input{ padding:10px 0; }
+  body.flow .footer{ padding-top:10px; padding-bottom:calc(env(safe-area-inset-bottom) + 10px); gap:4px; }
+  body.flow .btn{ padding-top:14px; padding-bottom:14px; }
+  /* невысокие экраны: ещё плотнее (класс ставится один раз на старте, чтобы клавиатура не меняла вёрстку) */
+  body.flow.tight .header{ min-height:42px; }
+  body.flow.tight .screen{ padding-top:2px; }
+  body.flow.tight .q-head{ margin:8px 0 10px; font-size:18px; }
+  body.flow.tight .lead.muted{ font-size:13px; margin:-6px 0 6px; }
+  body.flow.tight .opts{ gap:4px; }
+  body.flow.tight .opt{ font-size:14px; line-height:1.15; padding:6px 12px; min-height:37px; }
+  body.flow.tight .opts .field{ min-height:38px; }
+  body.flow.tight .opts .field input{ padding:8px 0; }
+  body.flow.tight .footer{ padding-top:8px; padding-bottom:calc(env(safe-area-inset-bottom) + 8px); }
+  body.flow.tight .btn{ padding-top:12px; padding-bottom:12px; font-size:16px; }
   .field input, .field textarea{ width:100%; border:0; outline:0; background:transparent; font-family:var(--font); font-size:16px; color:var(--text); padding:14px 0; resize:none; }
   .field textarea{ min-height:120px; line-height:1.4; }
   .field input::placeholder, .field textarea::placeholder{ color:#a0a0a0; opacity:1; }
@@ -374,6 +398,7 @@
   }
   function ask(id){
     document.querySelector('.header').hidden = false;
+    document.body.classList.add('flow'); window.scrollTo(0, 0);
     PATH.push(id); qStart = performance.now(); setProgress(); CUR_STEP = id;
     onBack = function(){ PATH.pop(); var prev = PATH.pop(); if(prev) ask(prev); else svyStartScreen(); };
     var q = SQ[id], qText = q.textFor ? q.textFor() : q.text, nodes = [el('h2', 'q-head', esc(qText))];
@@ -463,6 +488,7 @@
   }
   function svyStartScreen(){
     CUR_STEP = 'start'; onBack = null; PATH = [];
+    document.body.classList.remove('flow'); document.body.classList.toggle('tight', window.innerHeight < 790);
     document.querySelector('.header').hidden = true;
     document.getElementById('progress').hidden = true;
     document.getElementById('hdrTitle').textContent = 'Опрос';
