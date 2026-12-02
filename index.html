@@ -96,6 +96,7 @@
   .mx .r{ display:flex; flex-direction:column; gap:10px; }
   .mx .r > span{ font-size:16px; line-height:1.35; font-weight:500; }
   .field{ display:flex; align-items:center; border:0; background:var(--soft); border-radius:12px; padding:0 16px; min-height:50px; margin-top:8px; }
+  .opts .field{ margin-top:0; }
   .field input, .field textarea{ width:100%; border:0; outline:0; background:transparent; font-family:var(--font); font-size:16px; color:var(--text); padding:14px 0; resize:none; }
   .field textarea{ min-height:120px; line-height:1.4; }
   .field input::placeholder, .field textarea::placeholder{ color:#a0a0a0; opacity:1; }
@@ -301,7 +302,7 @@
     Q2:{ text:'Где вы заправляетесь чаще всего?', hint:'Сеть АЗС', other:true, otherText:'Какая сеть?', opts:[
       {v:'lukoil',label:'Лукойл'},{v:'gpn',label:'Газпромнефть'},{v:'rosneft',label:'Роснефть'},{v:'tatneft',label:'Татнефть'},
       {v:'bashneft',label:'Башнефть'},{v:'neftmag',label:'Нефтьмагистраль'},{v:'irbis',label:'Ирбис'},
-      {v:'any',label:'Нет любимой, где удобнее'},{v:'other',label:'Другая сеть',fixed:true}]},
+      {v:'other',label:'Другая сеть'},{v:'any',label:'Нет любимой, где удобнее'}]},
     Q3:{ text:'Как вы чаще всего платите за топливо?', opts:[
       {v:'cashier',label:'На кассе картой или телефоном'},{v:'bank_app',label:'В приложении банка, в сервисе «Заправки»'},
       {v:'station_app',label:'В приложении АЗС или по её карте'},{v:'navigator',label:'В навигаторе'},
@@ -434,7 +435,7 @@
         var isOther = sel[0] && sel[0].v === 'other';
         if(isOther && !otherField){
           otherField = el('div','field'); var inp = el('input'); inp.type = 'text'; inp.id = id.toLowerCase() + 'other'; inp.maxLength = 200; inp.placeholder = q.otherText || 'Что именно?';
-          otherField.appendChild(inp); list.after(otherField); inp.focus();
+          otherField.appendChild(inp); list.children[opts.indexOf(sel[0])].after(otherField); inp.focus();
         } else if(!isOther && otherField){ otherField.remove(); otherField = null; }
       }
     });
