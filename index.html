@@ -208,7 +208,7 @@
   function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
   // Типографика: неразрывный пробел после предлогов, союзов и частиц и перед последним словом предложения
   var NB = ' ';
-  var SHORT = /(^|[\s(«"])(в|во|на|с|со|к|ко|у|о|об|обо|и|а|но|не|ни|по|за|до|от|из|изо|без|для|при|про|под|над|что|как|чем|или|ли|же|бы)\s+/gi;
+  var SHORT = /(^|[\s(«"])(в|во|на|с|со|к|ко|у|о|об|обо|и|а|но|не|ни|по|за|до|от|из|изо|без|для|при|про|под|над|что|как|чем|или|ли|же|бы) +/gi;
   function typo(t){
     t = String(t);
     t = t.replace(SHORT, function(m, pre, w){ return pre + w + NB; }).replace(SHORT, function(m, pre, w){ return pre + w + NB; });
