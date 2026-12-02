@@ -202,7 +202,7 @@
   // ====== аналитика: GA4 — только имя события; параметры — в Метрику и таблицу ======
   var YM_ID = 96171108;
   var BOT = (function(){ try{ if(navigator.webdriver) return true; var ua = navigator.userAgent || ''; return /headless|phantom|puppeteer|playwright|bot|crawler|spider|curl|wget|python|node-fetch/i.test(ua); }catch(e){ return false; } })();
-  var CID = (function(){ try{ var k = 'alfa' + EXP + '_cid', v = localStorage.getItem(k); if(!v){ v = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(k, v); } return v; }catch(e){ return 'anon'; } })();
+  var CID = (function(){ try{ var k = 'alfa' + EXP + '_cid', v = localStorage.getItem(k); if(!v){ v = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(k, v); } return v; }catch(e){ return 'anon-' + Math.random().toString(36).slice(2) + Date.now().toString(36); } })(); // хранилище запрещено: свой номер на каждый заход
   var SID = 's' + Math.random().toString(36).slice(2,8) + Date.now().toString(36);
   function track(name, extra){
     if(BOT) return;
